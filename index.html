@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>An-matcha | Official Home</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+</head>
+<body>
+
+    <div class="wrapper-container" id="pageWrapper">
+        
+        <header>
+            <h1>An-matcha</h1>
+            <nav>
+                <a href="#" onclick="showHomeContent(event)">Home</a> | 
+                <a href="menu.html">Menu</a> | 
+                <a href="game.html">Play Game</a>
+            </nav>
+        </header>
+
+        <main class="welcome-section" id="mainHomeContent">
+            <div class="material-symbols-outlined" style="font-size: 48px; color: #556b2f; margin-bottom: 10px;">local_cafe</div>
+
+            <h2 class="main-title">Welcome to An-matcha</h2>
+            <p style="font-size: 18px; color: #556b2f; font-style: italic;">Authentic Japanese Ceremonial Tea Experience</p>
+            <p>Explore the serene and authentic world of premium Uji tea culture right at your fingertips.</p>
+
+            <button class="toggle-btn" onclick="toggleSection('storySection')">
+                <span class="material-symbols-outlined">menu_book</span> Discover Our Story
+            </button>
+            <div id="storySection" class="hidden-content">
+                <p>
+                    An-matcha is a specialty cafe born from a deep passion for authentic Japanese tea culture and high-quality green tea. 
+                    The brand name is a meaningful blend of "Ana" and the Japanese word "An" (あん), which traditionally refers to sweet bean paste—a classic, time-honored pairing for green tea.
+                </p>
+                <p>
+                    Our core mission is to provide a serene, "Zen" escape from the busy world, focusing purely on premium, ceremonial-grade matcha sourced directly from the historic fields of Uji, Japan.
+                </p>
+            </div>
+
+            <br>
+
+            <button class="toggle-btn" onclick="toggleSection('sellerSection')">
+                <span class="material-symbols-outlined">star</span> View Our Best Sellers
+            </button>
+            <div id="sellerSection" class="hidden-content">
+                <p style="text-align: center; font-style: italic; font-weight: bold; margin: 0; color: #3b5323;">
+                    🍵 Experience the perfect harmony of flavors with our signature An-Latte and the refreshing Ichigo Matcha Fusion!
+                </p>
+            </div>
+        </main>
+
+    </div>
+
+    <script>
+        function showHomeContent(event) {
+            event.preventDefault();
+            const homeCard = document.getElementById('mainHomeContent');
+            const pageWrapper = document.getElementById('pageWrapper');
+            
+            if (homeCard.style.display === "block") {
+                homeCard.style.display = "none";
+                pageWrapper.classList.remove('has-content'); // Babalik sa center kapag isinara
+            } else {
+                homeCard.style.display = "block";
+                pageWrapper.classList.add('has-content'); // Aangat para magbigay daan sa text
+            }
+        }
+
+        function toggleSection(sectionId) {
+            const selectedSection = document.getElementById(sectionId);
+            if (selectedSection.style.display === "block") {
+                selectedSection.style.display = "none";
+            } else {
+                selectedSection.style.display = "block";
+            }
+        }
+    </script>
+</body>
+</html>
